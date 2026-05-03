@@ -1,0 +1,723 @@
+%!TeX program = xelatex
+
+\documentclass[aspectratio=169]{beamer}
+\usepackage[main=english,russian]{babel}
+\usetheme{Warsaw}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamertemplate{footline}{
+        \leavevmode\hbox{%
+                \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.5ex,dp=1ex]{author in head/foot}
+                        \centering
+                        \usebeamerfont{author in head/foot}%
+                        Anastasia Maslakova
+                \end{beamercolorbox}%
+                \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.5ex,dp=1ex]{title in head/foot}
+                        \centering
+                        \usebeamerfont{title in head/foot}%
+                        The History of Complex Numbers
+                \end{beamercolorbox}%
+                \begin{beamercolorbox}[wd=.1\paperwidth,ht=2.5ex,dp=1ex]{date in head/foot}
+                        \centering
+                        \usebeamerfont{date in head/foot}%
+                        \color{gray!60}\insertframenumber/\inserttotalframenumber
+                \end{beamercolorbox}%
+        }
+}
+
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xltxtra}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{unicode-math}
+\usepackage{changepage}
+\usepackage{caption}
+\usepackage{tcolorbox}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+\captionsetup[figure]{name=Fig.,labelsep=colon}
+\setbeamertemplate{caption}[numbered]
+\tcbuselibrary{skins}
+
+\newtcolorbox{shadowbox}{
+        enhanced,
+        colback=white,
+        colframe=white,
+        boxrule=0pt,
+        sharp corners=all,
+        arc=6pt,
+        drop shadow,
+        left=4mm,
+        right=4mm,
+        top=2mm,
+        bottom=2mm
+}
+
+\setmainfont{Iosevka}
+\setmonofont{Iosevka}
+\setsansfont{Iosevka}
+\setromanfont{Iosevka}[Style=Italic]
+\setmathfont{STIX Two Math}
+
+\title{The History of Complex Numbers}
+\author{Anastasia Maslakova}
+
+\date{2026}
+\institute {
+        Saint Petersburg State University\\
+        \vspace{0.15cm}
+        Faculty of Applied Mathematics and Control Processes
+}
+
+\begin{document}
+
+\begin{frame}
+        \titlepage
+\end{frame}
+
+% ==================== SECTION 2 ====================
+\section{The state of algebra by 1500}
+
+\begin{frame}{Pacioli and the Summa}
+        \begin{columns}[T]
+        \begin{column}{0.58\textwidth}
+                \small
+                The \textbf{Summa de arithmetica,
+                geometria, proportioni et
+                proportionalità} (Venice, 1494)
+                was the first printed encyclopaedia
+                of mathematics: a complete survey of
+                what Europe knew at the close of the
+                15\textsuperscript{th} century.
+                Its author, the Italian Franciscan
+                \textbf{Luca Pacioli}, was tutor to
+                \textbf{Leonardo da Vinci}.\\[0.2cm]
+
+                After surveying quadratics, Pacioli
+                turned to the cubic --- the natural
+                next step from \emph{area} to
+                \emph{volume}. Here he \emph{stopped}:
+                the geometric methods that had solved
+                quadratics offered no path forward.
+        \end{column}
+        \begin{column}{0.40\textwidth}
+                \centering
+                \includegraphics[width=0.75\textwidth,height=0.52\textheight,keepaspectratio]{images/pacioli_summa.jpg}\\[0.1cm]
+                {\footnotesize\itshape Title page of the \textit{Summa}}
+        \end{column}
+        \end{columns}
+
+        \vfill
+        \begin{tcolorbox}[
+                enhanced, colback=blue!5, colframe=blue!40!black,
+                boxrule=0.4pt, sharp corners=all, arc=3pt,
+                left=4mm, right=4mm, top=2mm, bottom=2mm,
+                width=\textwidth, drop shadow
+        ]
+                \centering\small\itshape
+                Pacioli's verdict in the \textit{Summa}:
+                the cubic was \textbf{beyond reach} ---
+                its general solution no nearer, he wrote,
+                than squaring the circle. That judgement
+                stood as the consensus of Renaissance
+                Italy for half a century.
+        \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Applying the quadratic method to cubics}
+        \footnotesize
+        For $x^{2}+bx$ the classical method attaches rectangles to a square
+        and closes with a corner. The 3-D analogue for $x^{3}+bx$: attach
+        \emph{slabs} to a cube, close with bars and a corner. Take
+        $\boldsymbol{x^{3}+6x=20}$.
+
+        \vspace{0.05cm}
+        \begin{columns}[T]
+        \begin{column}{0.58\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.32, every node/.style={font=\scriptsize}]
+                \def\di{0.55}\def\dj{0.40}
+                \def\xx{2.6}\def\aa{1.0}
+                \pgfmathsetmacro{\xa}{\xx+\aa}
+                \pgfmathsetmacro{\ix}{\di*\xx}\pgfmathsetmacro{\jx}{\dj*\xx}
+                \pgfmathsetmacro{\ia}{\di*\aa}\pgfmathsetmacro{\ja}{\dj*\aa}
+                \pgfmathsetmacro{\ixa}{\di*\xa}\pgfmathsetmacro{\jxa}{\dj*\xa}
+
+                % ============== STEP 1: x^3 cube alone ==============
+                \begin{scope}[xshift=0cm]
+                        \fill[blue!35] (0,0) -- (\xx,0) -- (\xx,\xx) -- (0,\xx) -- cycle;
+                        \fill[blue!55] (\xx,0) -- (\xx+\ix,\jx) -- (\xx+\ix,\xx+\jx) -- (\xx,\xx) -- cycle;
+                        \fill[blue!22] (0,\xx) -- (\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx) -- (\xx,\xx) -- cycle;
+                        \draw[thick] (0,0) -- (\xx,0) -- (\xx,\xx) -- (0,\xx) -- cycle;
+                        \draw[thick] (\xx,0) -- (\xx+\ix,\jx) -- (\xx+\ix,\xx+\jx) -- (\xx,\xx);
+                        \draw[thick] (0,\xx) -- (\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx);
+                        \node[font=\normalsize] at (\xx/2+\ix/3,\xx/2+\jx/3) {$x^{3}$};
+                        \node[below=4pt,font=\scriptsize\bfseries,align=center] at (\xx/2+\ix/2,-0.3) {Step 1\\$x^{3}$};
+                \end{scope}
+
+                % Arrow 1->2 with descriptive label (above cube top)
+                \draw[->,very thick,gray] (\xx+\ix+0.4,\xa/2) -- (\xx+\ix+2.2,\xa/2);
+                \node[above,font=\tiny,gray!40!black,align=center] at (\xx+\ix+1.3,\xa+\jxa+0.1)
+                        {\textbf{attach 3 slabs}\\$\Rightarrow\,3ax^{2}$};
+
+                % ============== STEP 2: cube + 3 slabs ==============
+                \begin{scope}[xshift=8.0cm]
+                        % +Z slab (back)
+                        \fill[red!30] (\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx) -- (\xx+\ixa,\xx+\jxa) -- (\ixa,\xx+\jxa) -- cycle;
+                        \draw[thick,red!70] (\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx) -- (\xx+\ixa,\xx+\jxa) -- (\ixa,\xx+\jxa) -- cycle;
+                        \fill[red!50] (\xx+\ix,\jx) -- (\xx+\ixa,\jxa) -- (\xx+\ixa,\xx+\jxa) -- (\xx+\ix,\xx+\jx) -- cycle;
+                        \draw[thick,red!70] (\xx+\ix,\jx) -- (\xx+\ixa,\jxa) -- (\xx+\ixa,\xx+\jxa) -- (\xx+\ix,\xx+\jx) -- cycle;
+
+                        % core cube
+                        \fill[blue!35] (0,0) -- (\xx,0) -- (\xx,\xx) -- (0,\xx) -- cycle;
+                        \draw[thick] (0,0) -- (\xx,0) -- (\xx,\xx) -- (0,\xx) -- cycle;
+
+                        % +Y slab
+                        \fill[red!40] (0,\xx) -- (\xx,\xx) -- (\xx,\xa) -- (0,\xa) -- cycle;
+                        \draw[thick,red!70] (0,\xx) -- (\xx,\xx) -- (\xx,\xa) -- (0,\xa) -- cycle;
+                        \fill[red!55] (\xx,\xx) -- (\xx+\ix,\xx+\jx) -- (\xx+\ix,\xa+\jx) -- (\xx,\xa) -- cycle;
+                        \draw[thick,red!70] (\xx,\xx) -- (\xx+\ix,\xx+\jx) -- (\xx+\ix,\xa+\jx) -- (\xx,\xa);
+                        \fill[red!28] (0,\xa) -- (\ix,\xa+\jx) -- (\xx+\ix,\xa+\jx) -- (\xx,\xa) -- cycle;
+                        \draw[thick,red!70] (0,\xa) -- (\ix,\xa+\jx) -- (\xx+\ix,\xa+\jx) -- (\xx,\xa);
+
+                        % +X slab
+                        \fill[red!40] (\xx,0) -- (\xa,0) -- (\xa,\xx) -- (\xx,\xx) -- cycle;
+                        \draw[thick,red!70] (\xx,0) -- (\xa,0) -- (\xa,\xx) -- (\xx,\xx) -- cycle;
+                        \fill[red!55] (\xa,0) -- (\xa+\ix,\jx) -- (\xa+\ix,\xx+\jx) -- (\xa,\xx) -- cycle;
+                        \draw[thick,red!70] (\xa,0) -- (\xa+\ix,\jx) -- (\xa+\ix,\xx+\jx) -- (\xa,\xx) -- cycle;
+                        \fill[red!28] (\xx,\xx) -- (\xa,\xx) -- (\xa+\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx) -- cycle;
+                        \draw[thick,red!70] (\xx,\xx) -- (\xa,\xx) -- (\xa+\ix,\xx+\jx) -- (\xx+\ix,\xx+\jx);
+
+                        \node[below=4pt,font=\scriptsize\bfseries,align=center,red!70!black] at (\xa/2+\ix/2,-0.3) {Step 2\\$+\,$slabs};
+                \end{scope}
+
+                % Arrow 2->3 with descriptive label (above cube top)
+                \draw[->,very thick,gray] (\xa+\ixa+6.5,\xa/2) -- (\xa+\ixa+8.4,\xa/2);
+                \node[above,font=\tiny,gray!40!black,align=center] at (\xa+\ixa+7.4,\xa+\jxa+0.1)
+                        {\textbf{fill edges + corner}\\$\Rightarrow\,3a^{2}x+a^{3}$};
+
+                % ============== STEP 3: full (x+a)^3 cube ==============
+                \begin{scope}[xshift=16.0cm]
+                        \fill[blue!35] (0,0) rectangle (\xx,\xx);
+                        \fill[red!40] (\xx,0) rectangle (\xa,\xx);
+                        \fill[red!40] (0,\xx) rectangle (\xx,\xa);
+                        \fill[orange!55] (\xx,\xx) rectangle (\xa,\xa);
+                        \draw[thick] (0,0) rectangle (\xa,\xa);
+                        \draw[thin,gray!60] (\xx,0) -- (\xx,\xa);
+                        \draw[thin,gray!60] (0,\xx) -- (\xa,\xx);
+
+                        \fill[red!28] (0,\xa) -- (\xx,\xa) -- (\xx+\ix,\xa+\jx) -- (\ix,\xa+\jx) -- cycle;
+                        \fill[orange!42] (\xx,\xa) -- (\xa,\xa) -- (\xa+\ix,\xa+\jx) -- (\xx+\ix,\xa+\jx) -- cycle;
+                        \fill[orange!42] (\ix,\xa+\jx) -- (\xx+\ix,\xa+\jx) -- (\xx+\ixa,\xa+\jxa) -- (\ixa,\xa+\jxa) -- cycle;
+                        \fill[gray!45] (\xx+\ix,\xa+\jx) -- (\xa+\ix,\xa+\jx) -- (\xa+\ixa,\xa+\jxa) -- (\xx+\ixa,\xa+\jxa) -- cycle;
+                        \draw[thick] (0,\xa) -- (\xa,\xa) -- (\xa+\ixa,\xa+\jxa) -- (\ixa,\xa+\jxa) -- cycle;
+                        \draw[thin,gray!60] (\xx,\xa) -- (\xx+\ixa,\xa+\jxa);
+                        \draw[thin,gray!60] (\ix,\xa+\jx) -- (\xa+\ix,\xa+\jx);
+
+                        \fill[red!55] (\xa,0) -- (\xa+\ix,\jx) -- (\xa+\ix,\xx+\jx) -- (\xa,\xx) -- cycle;
+                        \fill[orange!60] (\xa,\xx) -- (\xa+\ix,\xx+\jx) -- (\xa+\ix,\xa+\jx) -- (\xa,\xa) -- cycle;
+                        \fill[orange!60] (\xa+\ix,\jx) -- (\xa+\ixa,\jxa) -- (\xa+\ixa,\xx+\jxa) -- (\xa+\ix,\xx+\jx) -- cycle;
+                        \fill[gray!55] (\xa+\ix,\xx+\jx) -- (\xa+\ixa,\xx+\jxa) -- (\xa+\ixa,\xa+\jxa) -- (\xa+\ix,\xa+\jx) -- cycle;
+                        \draw[thick] (\xa,0) -- (\xa+\ixa,\jxa) -- (\xa+\ixa,\xa+\jxa) -- (\xa,\xa);
+                        \draw[thin,gray!60] (\xa,\xx) -- (\xa+\ixa,\xx+\jxa);
+                        \draw[thin,gray!60] (\xa+\ix,\jx) -- (\xa+\ix,\xa+\jx);
+
+                        \draw[decorate,decoration={brace,amplitude=2pt,mirror}] (0,-0.2) -- (\xx,-0.2) node[midway,below=1pt,font=\tiny] {$x$};
+                        \draw[decorate,decoration={brace,amplitude=2pt,mirror}] (\xx,-0.2) -- (\xa,-0.2) node[midway,below=1pt,font=\tiny] {$a$};
+
+                        \node[below=4pt,font=\scriptsize\bfseries,align=center] at (\xa/2+\ixa/2,-0.6) {Step 3\\$(x+a)^3$};
+                \end{scope}
+        \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+                \scriptsize
+                $(x+a)^3 = \textcolor{blue!70!black}{x^{3}}
+                + \textcolor{red!75!black}{3ax^{2}}
+                + \textcolor{orange!85!black}{3a^{2}x}
+                + \textcolor{gray!60!black}{a^{3}}.$\\[0.15cm]
+
+                Match against $x^{3}+6x=20$:
+                set $3a^{2}x=6x \Rightarrow a=\sqrt{2}$.\\[0.1cm]
+
+                Then
+                $(x+\sqrt{2})^{3} = x^{3}
+                + \textcolor{red!75!black}{3\sqrt{2}\,x^{2}}
+                + 6x + 2\sqrt{2}.$\\[0.15cm]
+
+                \begin{itemize}
+                        \setlength{\itemsep}{0pt}
+                        \item[\textcolor{green!50!black}{\checkmark}]
+                                bars absorb $6x$;
+                                corner $2\sqrt{2}$ moves to RHS
+                        \item[\textcolor{red}{$\times$}]
+                                slab term $3\sqrt{2}\,x^{2}$
+                                has no source on the LHS
+                \end{itemize}
+        \end{column}
+        \end{columns}
+
+        \vfill
+        \begin{tcolorbox}[
+                enhanced, colback=blue!5, colframe=blue!40!black,
+                boxrule=0.4pt, sharp corners=all, arc=3pt,
+                left=4mm, right=4mm, top=2mm, bottom=2mm,
+                width=\textwidth, drop shadow
+        ]
+                \centering\small\itshape
+                This illustrates the obstruction behind Pacioli's claim:
+                the quadratic completion method does not generalise
+                directly to depressed cubics of the form $x^{3}+bx=c$.
+        \end{tcolorbox}
+\end{frame}
+
+% ==================== SECTION 3 ====================
+\section{Cubic equations and the duels of the 16th century}
+
+\begin{frame}{Italy in the 16th century: mathematics as craft and sport}
+        \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+                \small
+                \textbf{The Renaissance} -- the flourishing of sciences and arts.
+                Mathematics was needed by merchants, engineers, architects.\\[0.15cm]
+                Al-Khwarizmi's geometric method solved
+                quadratic equations (areas), but \textbf{cubic} ones
+                (volumes) -- were the main unsolved frontier.\\[0.15cm]
+                Whoever found a general formula would gain
+                fame, students, patrons, money.\\[0.1cm]
+                Formulas were kept \textbf{as a secret},
+                and at \textbf{public duels} mathematicians
+                would exchange problems in advance:\\
+                whoever solved more by the appointed deadline
+                was considered the strongest.
+        \end{column}
+        \begin{column}{0.42\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/Unknown.jpeg}
+                        \caption{}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{From a secret to a scandal}
+        \begin{columns}[T]
+        \begin{column}{0.58\textwidth}
+                \small
+                \begin{itemize}
+                        \item \textbf{$\sim$1515}: {\textbf{Scipione del Ferro}}
+                                is the first to find a solution to the cubic equation.
+                                He tells no one -- keeps it as a trump card.
+                        \item \textbf{1535}: his pupil Fior challenges
+                                \textbf{Tartaglia} to a duel. 30 cubic problems.
+                                The night before the duel Tartaglia finds
+                                \textit{his own} method -- the score is \textbf{30:0}.
+                        \item \textbf{1539}: \textbf{Cardano} begs Tartaglia
+                                to reveal the secret, swearing not to publish it.
+                                Tartaglia agrees.
+                        \item \textbf{1545}: Cardano \textit{breaks his oath} and
+                                publishes the formula in \textit{Ars Magna}.
+                                A great scandal -- but it was thanks to this
+                                publication that the formula became part of science.
+                \end{itemize}
+        \end{column}
+        \begin{column}{0.39\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{images/tartaglia_quesiti.jpg}
+                        \caption{\textit{Quesiti et inventioni
+                                diverse} (1546) -- Tartaglia's
+                                book in which he described
+                                the conflict with Cardano}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{Cardano's formula}
+        \begin{columns}[T]
+        \begin{column}{0.62\textwidth}
+                \small
+                \begin{block}{Cardano's notation (rhetorical algebra)}
+                        \vspace{0.1cm}
+                        \textit{``Cubus p: 6 rebus aequalis 20''}\\[0.15cm]
+                        A cube plus 6 things equals 20\\
+                        (i.e.\ $x^3 + 6x = 20$ in our notation)
+                        \vspace{0.1cm}
+                \end{block}
+
+                Cardano wrote the solution in words:
+                \begin{itemize}
+                        \item \textit{``Res''} -- the unknown (``thing'')
+                        \item \textit{``Cubus''} -- the cube of the unknown ($x^3$)
+                        \item \textit{``R.V.cu.''} -- cube root
+                        \item \textit{``R.q.''} -- square root
+                        \item \textit{``p:''} / \textit{``m:''} -- plus / minus
+                        \item \textit{``aequalis''} -- equals
+                \end{itemize}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/cardano_ars_magna.jpg}
+                        \caption{\textit{Ars Magna}, 1545}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{A page from Ars Magna: derivation of the formula}
+        \begin{columns}[c]
+        \begin{column}{0.45\textwidth}
+                \begin{figure}
+                        \includegraphics[width=0.9\textwidth,height=0.7\textheight,keepaspectratio]{images/cardano_formula.png}
+                        \caption{Derivation of the formula from
+                                \textit{Ars Magna} (1545)}
+                \end{figure}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+                \small
+                \begin{itemize}
+                        \item \textbf{Idea of the derivation}: Cardano represents
+                                \textit{Res} as the difference
+                                of two quantities and decomposes
+                                \textit{Cubus} into parts
+                        \item The problem reduces to finding two
+                                ``cubes'' whose product and sum
+                                are known -- that is,
+                                to a quadratic equation
+                        \item The answer is written using
+                                \textit{R.V.cu.}
+                                and \textit{R.q.}
+                \end{itemize}
+                \begin{block}{}
+                        Sometimes a negative number appears
+                        under \textit{R.q.} --
+                        \textit{R.m.} (``radix minus''),
+                        a quantity ``as subtle
+                        as it is useless''
+                \end{block}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{Casus Irreducibilis -- the irreducible case}
+        \small
+        \begin{block}{Example}
+                \textit{``Cubus aequalis 15 rebus p: 4''} / $x^3 = 15x + 4$\\[0.1cm]
+                Substitution: \textit{Res} $= 4$ works
+                ($64 = 60 + 4$).\\[0.1cm]
+                But the formula yields an expression with \textit{R.m.}
+                -- although the answer is \textit{real}!
+        \end{block}
+
+        \vspace{0.1cm}
+        \begin{block}{}
+                This is called \textbf{casus irreducibilis}:
+                the formula is \textit{forced} to pass through
+                ``impossible'' numbers, even when
+                all three roots are ordinary real numbers.
+                There is no way around it -- it has been proved mathematically.
+        \end{block}
+
+        \vspace{0.15cm}
+        \begin{itemize}
+                \item No other general method for solving
+                        cubic equations existed
+                \item The choice: abandon the formula,
+                        or accept \textit{R.m.}
+                        as a legitimate object?
+        \end{itemize}
+\end{frame}
+
+% ==================== SECTION 3 ====================
+\section{From Bombelli to Gauss}
+
+\begin{frame}{Bombelli: rules for the ``impossible''}
+        \begin{columns}[T]
+        \begin{column}{0.62\textwidth}
+                \small
+                \begin{block}{}
+                        After the publication of \textit{Ars Magna} (1545),
+                        for nearly 30 years mathematicians avoided \textit{R.m.}
+                        Cardano considered them useless,
+                        and Tartaglia refused to work with them.
+                \end{block}
+                \vspace{0.05cm}
+                Only in 1572 does \textbf{Rafael Bombelli}
+                publish \textit{L'Algebra}, where for the first time
+                he systematically works with the root
+                of a negative number
+
+                \begin{block}{Bombelli's notation and rules}
+                        \footnotesize
+                        \textit{più di meno} (pdm) = $+\sqrt{-1}$,\;
+                        \textit{meno di meno} (mdm) = $-\sqrt{-1}$\\[0.05cm]
+                        \textit{``pdm via pdm fa meno''}
+                        {\scriptsize (pdm $\times$ pdm = minus)}\\
+                        \textit{``mdm via pdm fa più''}
+                        {\scriptsize (mdm $\times$ pdm = plus)}
+                \end{block}
+
+        \end{column}
+        \begin{column}{0.35\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/bombelli_algebra.jpg}
+                        \caption{\textit{L'Algebra}, 1572}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{How Bombelli obtained the answer $4$}
+        \small
+        \begin{block}{Cardano's formula for $x^3 = 15x + 4$}
+                $x = \sqrt[3]{2 + \sqrt{-121}} + \sqrt[3]{2 - \sqrt{-121}}$\\[0.1cm]
+                Since $\sqrt{-121} = 11\sqrt{-1}$,
+                the formula contains ``impossible'' numbers.
+        \end{block}
+        \vspace{0.05cm}
+        \begin{block}{Bombelli's ``wild thought'' (\textit{una idea selvaggia})}
+                \footnotesize
+                Suppose $\sqrt[3]{2 + 11i} = a + bi$ for real $a, b$.\\
+                Then $(a + bi)^3 = 2 + 11i$. Expanding:
+                \[
+                        (a + bi)^3 = \underbrace{(a^3 - 3ab^2)}_{\text{real}} +
+                        \underbrace{(3a^2b - b^3)}_{\text{imaginary}}\,i
+                \]
+                Equating parts:
+                $a(a^2 - 3b^2) = 2$ and $b(3a^2 - b^2) = 11$.\\[0.1cm]
+                \textbf{Substitute} $a = 2,\; b = 1$:\quad
+                $2(4 - 3) = \boldsymbol{2}\;\checkmark$\quad
+                $1(12 - 1) = \boldsymbol{11}\;\checkmark$
+        \end{block}
+        \vspace{0.05cm}
+        \begin{block}{Result}
+                $x = (2 + i) + (2 - i) = \boldsymbol{4}$\\[0.05cm]
+                The imaginary parts \textbf{cancel}, giving a real answer --
+                yet the path through $\sqrt{-1}$ was \textbf{unavoidable}.
+        \end{block}
+\end{frame}
+
+\begin{frame}{Euler: formalization and the notation $i$}
+        \begin{columns}[T]
+        \begin{column}{0.62\textwidth}
+                \small
+                \begin{block}{}
+                        Bombelli's \textit{L'Algebra} did not gain
+                        wide recognition -- many mathematicians
+                        still regarded \textit{R.m.} as a trick.
+                        But the idea survived, and 170 years later
+                        \textbf{Leonhard Euler} turned it
+                        into a foundation of analysis.
+                \end{block}
+                \vspace{0.05cm}
+                In \textit{Introductio in analysin infinitorum}
+                (1748) Euler writes
+
+                \begin{block}{Euler's notation (1748)}
+                        \textit{``...erit}
+                        $e^{v\sqrt{-1}} = \cos.v + \sqrt{-1}\;\sin.v$\textit{''}\\[0.15cm]
+                        He would introduce the notation $i$
+                        in place of $\sqrt{-1}$ later, in a memoir of 1777.
+                \end{block}
+
+                \footnotesize
+                Euler tied the exponential, trigonometry,
+                and $\sqrt{-1}$ together in a single formula.
+                For him it was already a fully fledged object,
+                not a ``trick'' for cubic equations.
+        \end{column}
+        \begin{column}{0.35\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/euler_portrait.jpg}
+                        \caption{Leonhard Euler\\(1707--1783)}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{Introductio in analysin infinitorum (1748)}
+        \vfill
+        \begin{columns}[c]
+        \begin{column}{0.42\textwidth}
+                \begin{figure}
+                        \centering
+                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/euler_introductio.jpg}
+                        \caption{A page from \textit{Introductio
+                                in analysin infinitorum}, 1748}
+                \end{figure}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+                \small
+                \begin{itemize}
+                        \item It is here that Euler derives
+                                $e^{v\sqrt{-1}} = \cos.v
+                                + \sqrt{-1}\;\sin.v$
+                                via series expansion
+
+                        \item One of the most influential
+                                mathematical texts of the 18th century
+
+                        \item Euler wrote $\sqrt{-1}$, not $i$.
+                                The letter $i$ was adopted later
+                                (from Lat.\ \textit{imaginarius})
+
+                        \item After this work, $\sqrt{-1}$ entered
+                                the foundations of analysis --
+                                from a ``crutch'' to a central
+                                object
+                \end{itemize}
+        \end{column}
+        \end{columns}
+        \vfill
+\end{frame}
+
+\begin{frame}{Gauss: the geometric interpretation}
+        \begin{columns}[T]
+        \begin{column}{0.62\textwidth}
+                \small
+                \begin{block}{}
+                        \footnotesize
+                        Before Gauss these numbers were called
+                        \textit{imaginaires} (imaginary) --
+                        Descartes' term (1637).
+                        It was \textbf{Gauss} who, in 1831, introduced
+                        the name \textbf{``complex numbers''}
+                        and the notation $i$ for $\sqrt{-1}$.
+                \end{block}
+                \vspace{0.05cm}
+                In the early 19th century, Carl Friedrich Gauss
+                completed the ``legitimization'' of complex numbers
+                \begin{itemize}
+                        \setlength{\itemsep}{0.03cm}
+                        \item 1799 -- proves the
+                                \textbf{Fundamental Theorem of Algebra}.
+                                Every polynomial of degree $n$ has
+                                exactly $n$ roots in $\mathbb{C}$
+                        \item $z = a + bi$ -- a point in the plane
+                                with coordinates $(a, b)$
+                        \item Multiplication by $i$ -- a rotation by $90°$
+                \end{itemize}
+                \vspace{0.05cm}
+                \textbf{The complex plane} --
+                the real and imaginary axes form
+                the \textbf{Gauss plane}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+                \begin{figure}
+                        \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{images/gauss_portrait.jpg}
+                        \caption{C.\,F. Gauss\\(1777--1855)}
+                \end{figure}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+% ==================== SECTION 4 ====================
+\section{Why the breakthrough took three centuries}
+
+\begin{frame}{Why did the barrier last so long?}
+        \begin{itemize}
+                \item \textbf{The geometric tradition of areas}\\
+                        Since al-Khwarizmi:
+                        a number = a length, a product = an area, a cube = a volume.
+                        $\sqrt{-1}$ has neither area nor length
+                        $\Rightarrow$ it is ``not a number''
+
+                \item \textbf{Concrete attempts and failures}\\
+                        Cardano (1545): tried arithmetic with R.m.,
+                        but considered the result ``sophistic''.\\
+                        Tartaglia: refused to work with these quantities.\\
+                        200 years after Bombelli, Leibniz (1702) was still
+                        calling $\sqrt{-1}$ ``an amphibian between being
+                        and non-being''
+
+                \item \textbf{No formal language}\\
+                        The notions of ``field'', ``closure'', ``isomorphism''
+                        would appear only in the 19th century -- without them
+                        it was impossible to explain \textit{why} the rules
+                        work
+
+                \item \textbf{Terminology entrenched the prejudice}\\
+                        ``numeri ficti'' (Cardano),
+                        ``imaginaires'' (Descartes, 1637),
+                        ``impossibiles'' (everywhere)
+        \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Impact on the further development of mathematics}
+        The acceptance of complex numbers opened the way to:
+        \begin{itemize}
+                \item \textbf{Abstract algebra}\\
+                        Hamilton's quaternions (1843), Lie algebras,
+                        groups, rings, fields
+
+                \item \textbf{Complex analysis}\\
+                        The theory of functions of a complex variable
+                        (Cauchy, Riemann, Weierstrass)
+
+                \item \textbf{Quantum mechanics}\\
+                        The Schrödinger equation contains $i$
+                        as a fundamental element
+
+                \item \textbf{Electrical engineering}\\
+                        Analysis of alternating current (impedance $Z = R + iX$)
+        \end{itemize}
+
+        \begin{block}{General principle}
+                Each extension of the notion of number
+                ($\mathbb{N} \to \mathbb{Z} \to \mathbb{Q}
+                \to \mathbb{R} \to \mathbb{C}$) required
+                overcoming a ``metamathematical barrier'' --
+                abandoning the familiar interpretation
+        \end{block}
+\end{frame}
+
+% ==================== SECTION 5 ====================
+\section{Conclusions}
+
+\begin{frame}{Conclusion}
+        \begin{itemize}
+                \item Complex numbers travelled the path from
+                        ``impossible'' to fundamental:
+                        this took about 300 years (16th--19th c.)
+
+                \item The barrier was not computational difficulty
+                        but \textbf{conceptual}: mathematicians could not
+                        accept an object lacking a visual meaning
+
+                \item The breakthrough became possible thanks to
+                        a \textbf{shift in thinking}:
+                        from equations as areas and volumes
+                        to formal algebraic rules
+        \end{itemize}
+
+        \vspace{0.3cm}
+        \begin{shadowbox}
+                The 16\textsuperscript{th}-century computation
+                for $x^3 = 15x + 4$ became the key moment:
+                the passage through $\sqrt{-1}$ proved
+                \textbf{unavoidable} for obtaining the real
+                answer $x=4$.
+        \end{shadowbox}
+\end{frame}
+
+\begin{frame}{Sources}
+        \footnotesize
+        \begin{itemize}
+                \item V.\,J. Katz, \textit{A History of Mathematics:
+                        An Introduction}, 3rd ed.\ (Pearson, 2009),
+                        chs.\ 9 and 12
+                \item J. Stillwell, \textit{Mathematics and Its History},
+                        3rd ed.\ (Springer, 2010),
+                        chs.\ 5--6
+                \item D.\,J. Struik, \textit{A Concise History
+                        of Mathematics}, 4th ed.\ (Dover, 1987)
+        \end{itemize}
+\end{frame}
+
+\end{document}
