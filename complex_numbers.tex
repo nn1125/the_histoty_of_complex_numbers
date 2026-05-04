@@ -130,6 +130,67 @@
         \end{tcolorbox}
 \end{frame}
 
+\begin{frame}{Earlier attempts on cubic equations}
+        \begin{columns}[T]
+        \begin{column}{0.60\textwidth}
+                \footnotesize
+                Long before the \textit{Summa} \textbf{(1494)},
+                mathematicians met cubic relations in problems of
+                \textbf{volume}, but only in \textbf{special forms}.
+                There was no single symbolic method for all cubics.
+
+                \vspace{0.08cm}
+                \begin{itemize}
+                        \setlength{\itemsep}{0.15em}
+                        \item \textbf{Babylonian arithmetic
+                              (c. 1800--1600 BCE):}
+                              numerical recipes handled practical volume
+                              problems case by case.
+                        \item \textbf{Greek geometry
+                              (c. 430--350 BCE):}
+                              problems such as doubling the cube led to
+                              equations like $x^{3}=2a^{3}$; by the time
+                              of Menaechmus \textbf{(c. 350 BCE)} they
+                              were solved by intersecting curves rather
+                              than by algebra.
+                        \item \textbf{Islamic algebra
+                              (c. 1070):}
+                              Omar Khayyam \textbf{(1048--1131)}
+                              classified cubic equations and solved many
+                              of them geometrically with conic sections.
+        \end{itemize}
+        \end{column}
+        \begin{column}{0.38\textwidth}
+                \vspace{-0.18cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!40!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=3mm, right=3mm, top=2mm, bottom=2mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \footnotesize
+                        \textbf{Main limitation:}
+
+                        \vspace{0.05cm}
+                        each sign pattern was treated as a different
+                        equation, negative numbers were not accepted as
+                        solutions, and geometry could solve only selected
+                        cases.
+
+                        \vspace{0.08cm}
+                        By 1494, Europe had \textbf{examples} and
+                        \textbf{constructions}, but still no \textbf{general
+                        algebraic formula} for the cubic.
+
+                        \vspace{0.08cm}
+                        The next step is to see \textbf{why}: the most
+                        natural idea was to extend the quadratic method
+                        to cubics, but that attempt breaks down.
+                \end{tcolorbox}
+        \end{column}
+        \end{columns}
+\end{frame}
+
 \begin{frame}{Applying the quadratic method to cubics}
         \footnotesize
         For $x^{2}+bx$ the classical method attaches rectangles to a square
@@ -270,453 +331,614 @@
                 width=\textwidth, drop shadow
         ]
                 \centering\small\itshape
-                This illustrates the obstruction behind Pacioli's claim:
-                the quadratic completion method does not generalise
-                directly to depressed cubics of the form $x^{3}+bx=c$.
+                This illustrates why the quadratic completion method does not
+                directly generalise to depressed cubics of the form
+                $x^{3}+bx=c$, helping explain why a general algebraic solution
+                was not apparent before the Italian breakthroughs.
         \end{tcolorbox}
 \end{frame}
 
 % ==================== SECTION 3 ====================
 \section{Cubic equations and the duels of the 16th century}
 
-\begin{frame}{Italy in the 16th century: mathematics as craft and sport}
-        \begin{columns}[T]
-        \begin{column}{0.55\textwidth}
-                \small
-                \textbf{The Renaissance} -- the flourishing of sciences and arts.
-                Mathematics was needed by merchants, engineers, architects.\\[0.15cm]
-                Al-Khwarizmi's geometric method solved
-                quadratic equations (areas), but \textbf{cubic} ones
-                (volumes) -- were the main unsolved frontier.\\[0.15cm]
-                Whoever found a general formula would gain
-                fame, students, patrons, money.\\[0.1cm]
-                Formulas were kept \textbf{as a secret},
-                and at \textbf{public duels} mathematicians
-                would exchange problems in advance:\\
-                whoever solved more by the appointed deadline
-                was considered the strongest.
-        \end{column}
-        \begin{column}{0.42\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/Unknown.jpeg}
-                        \caption{}
-                \end{figure}
-        \end{column}
-        \end{columns}
-\end{frame}
-
-\begin{frame}{From a secret to a scandal}
+\begin{frame}{Italy in the 16th century: from competition to scandal}
         \begin{columns}[T]
         \begin{column}{0.58\textwidth}
-                \small
-                \begin{itemize}
-                        \item \textbf{$\sim$1515}: {\textbf{Scipione del Ferro}}
-                                is the first to find a solution to the cubic equation.
-                                He tells no one -- keeps it as a trump card.
-                        \item \textbf{1535}: his pupil Fior challenges
-                                \textbf{Tartaglia} to a duel. 30 cubic problems.
-                                The night before the duel Tartaglia finds
-                                \textit{his own} method -- the score is \textbf{30:0}.
-                        \item \textbf{1539}: \textbf{Cardano} begs Tartaglia
-                                to reveal the secret, swearing not to publish it.
-                                Tartaglia agrees.
-                        \item \textbf{1545}: Cardano \textit{breaks his oath} and
-                                publishes the formula in \textit{Ars Magna}.
-                                A great scandal -- but it was thanks to this
-                                publication that the formula became part of science.
-                \end{itemize}
+                \footnotesize
+                In \textbf{early 16th-century Italy (c. 1500--1545)}, the
+                cubic became the great prize of algebra. Mathematics was
+                taught in \textbf{abacus schools} and used by merchants,
+                engineers, and courts; a new method brought \textbf{prestige},
+                \textbf{students}, and \textbf{patrons}. For that reason,
+                formulas were often kept \textbf{secret}, and by the
+                \textbf{1530s} mathematicians tested one another in
+                \textbf{public duels}.\\[0.12cm]
+
+                Against this background, \textbf{Scipione del Ferro}
+                found a method in \textbf{1510} but kept it hidden.
+                In \textbf{1535}, his pupil \textbf{Fior} challenged
+                \textbf{Tartaglia}; the night before the duel Tartaglia
+                discovered his own method and won decisively, \textbf{30:0}.
+                In \textbf{1539}, \textbf{Cardano} persuaded Tartaglia to
+                reveal the rule under oath. Then, in \textbf{1545}, Cardano
+                published the formula in \textit{Ars Magna}: the oath was
+                broken, but the cubic at last entered public mathematics.
         \end{column}
         \begin{column}{0.39\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{images/tartaglia_quesiti.jpg}
-                        \caption{\textit{Quesiti et inventioni
-                                diverse} (1546) -- Tartaglia's
-                                book in which he described
-                                the conflict with Cardano}
-                \end{figure}
+                \centering
+                \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{images/tartaglia_quesiti.jpg}\\[0.1cm]
+                {\footnotesize\itshape \textit{Quesiti et inventioni diverse} (1546) -- Tartaglia's book on the conflict with Cardano}
         \end{column}
         \end{columns}
 \end{frame}
 
-\begin{frame}{Cardano's formula}
+\begin{frame}{Cardano's formula in \textit{Ars Magna}: the general method}
+        \scriptsize
         \begin{columns}[T]
-        \begin{column}{0.62\textwidth}
-                \small
-                \begin{block}{Cardano's notation (rhetorical algebra)}
-                        \vspace{0.1cm}
-                        \textit{``Cubus p: 6 rebus aequalis 20''}\\[0.15cm]
-                        A cube plus 6 things equals 20\\
-                        (i.e.\ $x^3 + 6x = 20$ in our notation)
-                        \vspace{0.1cm}
-                \end{block}
+        \begin{column}{0.34\textwidth}
+                \vspace{-0.08cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!40!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \scriptsize
+                        \textbf{Cardano's notation:}\\[0.03cm]
+                        \textit{Res} = unknown,\\
+                        \textit{Cubus} = cube,\\
+                        \textit{R.V.cu.} = cube root,\\
+                        \textit{R.q.} = square root,\\
+                        \textit{p:}/\textit{m:} = plus/minus.
+                \end{tcolorbox}
 
-                Cardano wrote the solution in words:
-                \begin{itemize}
-                        \item \textit{``Res''} -- the unknown (``thing'')
-                        \item \textit{``Cubus''} -- the cube of the unknown ($x^3$)
-                        \item \textit{``R.V.cu.''} -- cube root
-                        \item \textit{``R.q.''} -- square root
-                        \item \textit{``p:''} / \textit{``m:''} -- plus / minus
-                        \item \textit{``aequalis''} -- equals
-                \end{itemize}
+                \vspace{0.35cm}
+                \centering
+                \makebox[\linewidth][c]{%
+                        \includegraphics[width=0.52\linewidth,height=0.42\textheight,keepaspectratio]{images/cardano_ars_magna.jpg}%
+                        \hspace{1mm}%
+                        \includegraphics[width=0.52\linewidth,height=0.42\textheight,keepaspectratio]{images/cardano_formula.png}%
+                }\\[0.05cm]
+                {\scriptsize\itshape \textit{Ars Magna} (1545)}
         \end{column}
-        \begin{column}{0.35\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/cardano_ars_magna.jpg}
-                        \caption{\textit{Ars Magna}, 1545}
-                \end{figure}
+        \begin{column}{0.64\textwidth}
+                \textit{Ars Magna}, Ch.~XII, the type
+                \textit{Cubus aequalis rebus et numero}:
+                $x^{3} = px + q$.
+
+                \vspace{0.15cm}
+                \textbf{Cardano's general rule}, in his own words:
+                \begin{itemize}
+                        \setlength{\itemsep}{-1pt}
+                        \item ``\textit{Sume dimidium numeri}'' /
+                              ``\textit{tertiam partem rebus}'':
+                              \textcolor{blue!70!black}{$q/2$},
+                              \textcolor{red!75!black}{$p/3$}.
+                        \item Square the first, cube the second, subtract:
+                              \textcolor{orange!85!black}{$(q/2)^{2} - (p/3)^{3}$}.
+                        \item Take \textit{R.q.}, add/subtract from $q/2$, take
+                              \textit{R.V.cu.}, sum.
+                \end{itemize}
+
+                \vspace{0.05cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=orange!6, colframe=orange!70!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2mm, right=2mm, top=1mm, bottom=1mm,
+                        width=\linewidth, drop shadow
+                ]
+                \centering
+                \resizebox{0.98\linewidth}{!}{$
+                \textit{Res} =
+                \textit{R.V.cu.}\!\bigl(\tfrac{q}{2}\,\textit{p:}\,
+                \textit{R.q.}((\tfrac{q}{2})^{2}\,\textit{m:}\,(\tfrac{p}{3})^{3})\bigr)
+                \,\textit{p:}\,
+                \textit{R.V.cu.}\!\bigl(\tfrac{q}{2}\,\textit{m:}\,
+                \textit{R.q.}((\tfrac{q}{2})^{2}\,\textit{m:}\,(\tfrac{p}{3})^{3})\bigr)
+                $}
+                \end{tcolorbox}
+
+                \vspace{0.1cm}
+                \textbf{Geometric demonstration.} Set \textit{Res}\,$=u+v$:
+
+                \vspace{-0.05cm}
+                \begin{minipage}[c]{0.40\linewidth}
+                \centering
+                \begin{tikzpicture}[scale=0.18, every node/.style={font=\tiny}]
+                        \def\di{0.55}\def\dj{0.40}
+                        \def\uu{2.6}\def\vv{1.0}
+                        \pgfmathsetmacro{\uv}{\uu+\vv}
+                        \pgfmathsetmacro{\iu}{\di*\uu}\pgfmathsetmacro{\ju}{\dj*\uu}
+                        \pgfmathsetmacro{\iv}{\di*\vv}\pgfmathsetmacro{\jv}{\dj*\vv}
+                        \pgfmathsetmacro{\iuv}{\di*\uv}\pgfmathsetmacro{\juv}{\dj*\uv}
+                        \fill[blue!35] (0,0) rectangle (\uu,\uu);
+                        \fill[red!40] (\uu,0) rectangle (\uv,\uu);
+                        \fill[red!40] (0,\uu) rectangle (\uu,\uv);
+                        \fill[orange!55] (\uu,\uu) rectangle (\uv,\uv);
+                        \draw[thick] (0,0) rectangle (\uv,\uv);
+                        \draw[thin,gray!60] (\uu,0) -- (\uu,\uv);
+                        \draw[thin,gray!60] (0,\uu) -- (\uv,\uu);
+                        \fill[red!28] (0,\uv) -- (\uu,\uv) -- (\uu+\iu,\uv+\ju) -- (\iu,\uv+\ju) -- cycle;
+                        \fill[orange!42] (\uu,\uv) -- (\uv,\uv) -- (\uv+\iu,\uv+\ju) -- (\uu+\iu,\uv+\ju) -- cycle;
+                        \fill[orange!42] (\iu,\uv+\ju) -- (\uu+\iu,\uv+\ju) -- (\uu+\iuv,\uv+\juv) -- (\iuv,\uv+\juv) -- cycle;
+                        \fill[gray!45] (\uu+\iu,\uv+\ju) -- (\uv+\iu,\uv+\ju) -- (\uv+\iuv,\uv+\juv) -- (\uu+\iuv,\uv+\juv) -- cycle;
+                        \draw[thick] (0,\uv) -- (\uv,\uv) -- (\uv+\iuv,\uv+\juv) -- (\iuv,\uv+\juv) -- cycle;
+                        \draw[thin,gray!60] (\uu,\uv) -- (\uu+\iuv,\uv+\juv);
+                        \draw[thin,gray!60] (\iu,\uv+\ju) -- (\uv+\iu,\uv+\ju);
+                        \fill[red!55] (\uv,0) -- (\uv+\iu,\ju) -- (\uv+\iu,\uu+\ju) -- (\uv,\uu) -- cycle;
+                        \fill[orange!60] (\uv,\uu) -- (\uv+\iu,\uu+\ju) -- (\uv+\iu,\uv+\ju) -- (\uv,\uv) -- cycle;
+                        \fill[orange!60] (\uv+\iu,\ju) -- (\uv+\iuv,\juv) -- (\uv+\iuv,\uu+\juv) -- (\uv+\iu,\uu+\ju) -- cycle;
+                        \fill[gray!55] (\uv+\iu,\uu+\ju) -- (\uv+\iuv,\uu+\juv) -- (\uv+\iuv,\uv+\juv) -- (\uv+\iu,\uv+\ju) -- cycle;
+                        \draw[thick] (\uv,0) -- (\uv+\iuv,\juv) -- (\uv+\iuv,\uv+\juv) -- (\uv,\uv);
+                        \draw[thin,gray!60] (\uv,\uu) -- (\uv+\iuv,\uu+\juv);
+                        \draw[thin,gray!60] (\uv+\iu,\ju) -- (\uv+\iu,\uv+\ju);
+                        \node[font=\scriptsize] at (\uu/2,\uu/2) {$u^{3}$};
+                        \draw[decorate,decoration={brace,amplitude=2pt,mirror}] (0,-0.25) -- (\uu,-0.25) node[midway,below=1pt] {$u$};
+                        \draw[decorate,decoration={brace,amplitude=2pt,mirror}] (\uu,-0.25) -- (\uv,-0.25) node[midway,below=1pt] {$v$};
+                        \node[font=\scriptsize] (vlab)
+                                at (\uv+\iuv+2.7,\uv+\juv+1.6) {$v^{3}$};
+                        \draw[->,thick,gray!40!black]
+                                (vlab) -- (\uv+\iuv,\uv+\juv);
+                \end{tikzpicture}
+                \end{minipage}\hfill
+                \begin{minipage}[c]{0.58\linewidth}
+                \scriptsize
+                $(u\!+\!v)^{3} = u^{3}\!+\!v^{3}\!+\!3uv(u\!+\!v)$.
+                Match $x^{3}\!=\!px\!+\!q$: $3uv\!=\!p$,
+                $u^{3}\!+\!v^{3}\!=\!q$. So $u^{3},v^{3}$ are
+                found from a quadratic in $t$.
+                \end{minipage}
+
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!40!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=2mm, right=2mm, top=1mm, bottom=1mm,
+                        width=\linewidth, drop shadow
+                ]
+                        \scriptsize\itshape
+                        Cardano's rule reaches its limit when \textit{R.q.}
+                        becomes the square root of a negative quantity.
+                        The next step belongs to \textbf{Bombelli}.
+                \end{tcolorbox}
         \end{column}
         \end{columns}
-\end{frame}
-
-\begin{frame}{A page from Ars Magna: derivation of the formula}
-        \begin{columns}[c]
-        \begin{column}{0.45\textwidth}
-                \begin{figure}
-                        \includegraphics[width=0.9\textwidth,height=0.7\textheight,keepaspectratio]{images/cardano_formula.png}
-                        \caption{Derivation of the formula from
-                                \textit{Ars Magna} (1545)}
-                \end{figure}
-        \end{column}
-        \begin{column}{0.52\textwidth}
-                \small
-                \begin{itemize}
-                        \item \textbf{Idea of the derivation}: Cardano represents
-                                \textit{Res} as the difference
-                                of two quantities and decomposes
-                                \textit{Cubus} into parts
-                        \item The problem reduces to finding two
-                                ``cubes'' whose product and sum
-                                are known -- that is,
-                                to a quadratic equation
-                        \item The answer is written using
-                                \textit{R.V.cu.}
-                                and \textit{R.q.}
-                \end{itemize}
-                \begin{block}{}
-                        Sometimes a negative number appears
-                        under \textit{R.q.} --
-                        \textit{R.m.} (``radix minus''),
-                        a quantity ``as subtle
-                        as it is useless''
-                \end{block}
-        \end{column}
-        \end{columns}
-\end{frame}
-
-\begin{frame}{Casus Irreducibilis -- the irreducible case}
-        \small
-        \begin{block}{Example}
-                \textit{``Cubus aequalis 15 rebus p: 4''} / $x^3 = 15x + 4$\\[0.1cm]
-                Substitution: \textit{Res} $= 4$ works
-                ($64 = 60 + 4$).\\[0.1cm]
-                But the formula yields an expression with \textit{R.m.}
-                -- although the answer is \textit{real}!
-        \end{block}
-
-        \vspace{0.1cm}
-        \begin{block}{}
-                This is called \textbf{casus irreducibilis}:
-                the formula is \textit{forced} to pass through
-                ``impossible'' numbers, even when
-                all three roots are ordinary real numbers.
-                There is no way around it -- it has been proved mathematically.
-        \end{block}
-
-        \vspace{0.15cm}
-        \begin{itemize}
-                \item No other general method for solving
-                        cubic equations existed
-                \item The choice: abandon the formula,
-                        or accept \textit{R.m.}
-                        as a legitimate object?
-        \end{itemize}
 \end{frame}
 
 % ==================== SECTION 3 ====================
 \section{From Bombelli to Gauss}
 
-\begin{frame}{Bombelli: rules for the ``impossible''}
+\begin{frame}{Bombelli and the irreducible case}
+        \scriptsize
         \begin{columns}[T]
-        \begin{column}{0.62\textwidth}
-                \small
-                \begin{block}{}
-                        After the publication of \textit{Ars Magna} (1545),
-                        for nearly 30 years mathematicians avoided \textit{R.m.}
-                        Cardano considered them useless,
-                        and Tartaglia refused to work with them.
-                \end{block}
-                \vspace{0.05cm}
-                Only in 1572 does \textbf{Rafael Bombelli}
-                publish \textit{L'Algebra}, where for the first time
-                he systematically works with the root
-                of a negative number
+        \begin{column}{0.60\textwidth}
+                In 1572 \textbf{Bombelli}'s \textit{L'Algebra} tackles the
+                irreducible case in the abbacist style of his time
+                (\textit{Tanto}${}={}x$, \textit{Cubo}${}={}x^{3}$,
+                \textit{p./m.}${}={}\pm$, \textit{R.q./R.c.}${}={}$sq./cu.\
+                root), with his own \textit{di meno}${}={}\sqrt{-1}$.
 
-                \begin{block}{Bombelli's notation and rules}
-                        \footnotesize
-                        \textit{più di meno} (pdm) = $+\sqrt{-1}$,\;
-                        \textit{meno di meno} (mdm) = $-\sqrt{-1}$\\[0.05cm]
-                        \textit{``pdm via pdm fa meno''}
-                        {\scriptsize (pdm $\times$ pdm = minus)}\\
-                        \textit{``mdm via pdm fa più''}
-                        {\scriptsize (mdm $\times$ pdm = plus)}
-                \end{block}
-
-        \end{column}
-        \begin{column}{0.35\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/bombelli_algebra.jpg}
-                        \caption{\textit{L'Algebra}, 1572}
-                \end{figure}
-        \end{column}
-        \end{columns}
-\end{frame}
-
-\begin{frame}{How Bombelli obtained the answer $4$}
-        \small
-        \begin{block}{Cardano's formula for $x^3 = 15x + 4$}
-                $x = \sqrt[3]{2 + \sqrt{-121}} + \sqrt[3]{2 - \sqrt{-121}}$\\[0.1cm]
-                Since $\sqrt{-121} = 11\sqrt{-1}$,
-                the formula contains ``impossible'' numbers.
-        \end{block}
-        \vspace{0.05cm}
-        \begin{block}{Bombelli's ``wild thought'' (\textit{una idea selvaggia})}
-                \footnotesize
-                Suppose $\sqrt[3]{2 + 11i} = a + bi$ for real $a, b$.\\
-                Then $(a + bi)^3 = 2 + 11i$. Expanding:
+                \vspace{0.02cm}
+                \textbf{Example:} \emph{\textcolor{blue!70!black}{1 Cubo}
+                eguale à \textcolor{red!75!black}{15 Tanti} p.\
+                \textcolor{blue!70!black}{4}}\,
+                $\bigl(x^{3}{=}15x{+}4\bigr)$. Half the \textit{numero}
+                is \textcolor{blue!70!black}{2}, third of \textit{tanti}
+                is \textcolor{red!75!black}{5};
+                $\textcolor{blue!70!black}{2}^{2}\,\textit{m.}\,
+                \textcolor{red!75!black}{5}^{3}{=}\,\textit{m.}\,121$,
+                so Cardano's rule reads
+                \vspace{-0.18cm}
                 \[
-                        (a + bi)^3 = \underbrace{(a^3 - 3ab^2)}_{\text{real}} +
-                        \underbrace{(3a^2b - b^3)}_{\text{imaginary}}\,i
+                  \textit{Tanto} =
+                  \textit{R.c.}\!\bigl[\textcolor{blue!70!black}{2}\,\textit{p.}\,
+                    \textit{R.q.}\,\textcolor{red!75!black}{\textit{m.}\,121}\bigr]
+                  \,\textit{p.}\,
+                  \textit{R.c.}\!\bigl[\textcolor{blue!70!black}{2}\,\textit{m.}\,
+                    \textit{R.q.}\,\textcolor{red!75!black}{\textit{m.}\,121}\bigr],
                 \]
-                Equating parts:
-                $a(a^2 - 3b^2) = 2$ and $b(3a^2 - b^2) = 11$.\\[0.1cm]
-                \textbf{Substitute} $a = 2,\; b = 1$:\quad
-                $2(4 - 3) = \boldsymbol{2}\;\checkmark$\quad
-                $1(12 - 1) = \boldsymbol{11}\;\checkmark$
-        \end{block}
-        \vspace{0.05cm}
-        \begin{block}{Result}
-                $x = (2 + i) + (2 - i) = \boldsymbol{4}$\\[0.05cm]
-                The imaginary parts \textbf{cancel}, giving a real answer --
-                yet the path through $\sqrt{-1}$ was \textbf{unavoidable}.
-        \end{block}
-\end{frame}
+                yet \textit{Tanto}${}={}\boldsymbol{4}$ works
+                ($4^{3}{=}15\!\cdot\!4{+}4$)~\textcolor{green!50!black}{\checkmark}
 
-\begin{frame}{Euler: formalization and the notation $i$}
-        \begin{columns}[T]
-        \begin{column}{0.62\textwidth}
-                \small
-                \begin{block}{}
-                        Bombelli's \textit{L'Algebra} did not gain
-                        wide recognition -- many mathematicians
-                        still regarded \textit{R.m.} as a trick.
-                        But the idea survived, and 170 years later
-                        \textbf{Leonhard Euler} turned it
-                        into a foundation of analysis.
-                \end{block}
-                \vspace{0.05cm}
-                In \textit{Introductio in analysin infinitorum}
-                (1748) Euler writes
+                \vspace{0.02cm}
+                \textbf{Bombelli's leap.} Rewrite \textit{R.q.\,m.\,121} as
+                \textcolor{red!75!black}{\textit{di meno} 11}; seek the cube
+                root as $\textcolor{blue!70!black}{a}\,\textit{p.}\,
+                \textcolor{red!75!black}{\textit{di m.}\,b}$. Conjugate cube
+                roots sum to $2\textcolor{blue!70!black}{a}{=}\textit{Tanto}{=}4$,
+                so $\textcolor{blue!70!black}{a}{=}2$. Cardano needs
+                $u\!\cdot\!v{=}p/3{=}5$:
+                $(\textcolor{blue!70!black}{2}\,\textit{p.}\,
+                \textcolor{red!75!black}{\textit{di m.}\,b})(\textcolor{blue!70!black}{2}\,\textit{m.}\,
+                \textcolor{red!75!black}{\textit{di m.}\,b})
+                {=}4{+}\textcolor{red!75!black}{b^{2}}{=}5
+                \Rightarrow\textcolor{red!75!black}{b}{=}1$. Cubing
+                $\textcolor{blue!70!black}{2}\,\textit{p.}\,
+                \textcolor{red!75!black}{\textit{di m.}\,1}$ via his rules returns
+                $\textcolor{blue!70!black}{2}\,\textit{p.}\,
+                \textcolor{red!75!black}{\textit{di m.}\,11}$, hence
+                \vspace{-0.22cm}
+                \[
+                  \textit{Tanto} =
+                    \underbrace{\textcolor{blue!70!black}{2}\,\textit{p.}\,
+                     \textcolor{red!75!black}{\textit{di m.}\,1}}_{\textit{R.c.}[\textcolor{blue!70!black}{2}\,\textit{p.}\,\textcolor{red!75!black}{\textit{di m.}\,11}]}
+                    \,\textit{p.}\,
+                    \underbrace{\textcolor{blue!70!black}{2}\,\textit{m.}\,
+                     \textcolor{red!75!black}{\textit{di m.}\,1}}_{\textit{R.c.}[\textcolor{blue!70!black}{2}\,\textit{m.}\,\textcolor{red!75!black}{\textit{di m.}\,11}]}
+                    = \boldsymbol{4}.
+                \]
 
-                \begin{block}{Euler's notation (1748)}
-                        \textit{``...erit}
-                        $e^{v\sqrt{-1}} = \cos.v + \sqrt{-1}\;\sin.v$\textit{''}\\[0.15cm]
-                        He would introduce the notation $i$
-                        in place of $\sqrt{-1}$ later, in a memoir of 1777.
-                \end{block}
-
-                \footnotesize
-                Euler tied the exponential, trigonometry,
-                and $\sqrt{-1}$ together in a single formula.
-                For him it was already a fully fledged object,
-                not a ``trick'' for cubic equations.
+                \vspace{-0.55cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=orange!6, colframe=orange!70!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=1.5mm, right=1.5mm, top=0.3mm, bottom=0.3mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \tiny
+                        \textbf{The conceptual leap.} Cardano's method works
+                        only if one drops the demand that every quantity be a
+                        real length or area. ``Impossible'' objects like
+                        $\sqrt{-121}$ become legitimate \emph{intermediate
+                        steps} yielding real answers --- a break with geometry
+                        that shaped mathematics for 250 years.
+                \end{tcolorbox}
         \end{column}
-        \begin{column}{0.35\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/euler_portrait.jpg}
-                        \caption{Leonhard Euler\\(1707--1783)}
-                \end{figure}
-        \end{column}
-        \end{columns}
-\end{frame}
-
-\begin{frame}{Introductio in analysin infinitorum (1748)}
-        \vfill
-        \begin{columns}[c]
-        \begin{column}{0.42\textwidth}
-                \begin{figure}
+        \begin{column}{0.37\textwidth}
+                \centering
+                \begin{tcolorbox}[
+                        enhanced, colback=white, colframe=blue!40!black,
+                        boxrule=0.6pt, sharp corners=all, arc=3pt,
+                        left=1mm, right=1mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow
+                ]
                         \centering
-                        \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{images/euler_introductio.jpg}
-                        \caption{A page from \textit{Introductio
-                                in analysin infinitorum}, 1748}
-                \end{figure}
-        \end{column}
-        \begin{column}{0.55\textwidth}
-                \small
-                \begin{itemize}
-                        \item It is here that Euler derives
-                                $e^{v\sqrt{-1}} = \cos.v
-                                + \sqrt{-1}\;\sin.v$
-                                via series expansion
+                        \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{images/bombelli_algebra.jpg}
+                \end{tcolorbox}
+                \vspace{-0.05cm}
+                {\footnotesize\itshape \textit{L'Algebra} (1572)}\\[0.05cm]
 
-                        \item One of the most influential
-                                mathematical texts of the 18th century
-
-                        \item Euler wrote $\sqrt{-1}$, not $i$.
-                                The letter $i$ was adopted later
-                                (from Lat.\ \textit{imaginarius})
-
-                        \item After this work, $\sqrt{-1}$ entered
-                                the foundations of analysis --
-                                from a ``crutch'' to a central
-                                object
-                \end{itemize}
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!40!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=1.5mm, right=1.5mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \tiny
+                        \textbf{Bombelli's rules:}\\[0.05cm]
+                        \itshape
+                        Più di meno via Più di meno, fa meno.\\[0.02cm]
+                        Più di meno via Meno di meno, fa più.\\[0.02cm]
+                        Meno di meno via Più di meno, fa più.\\[0.02cm]
+                        Meno di meno via Meno di meno, fa meno.\\[0.08cm]
+                        \normalfont
+                        \textbf{Modern form:}\\[0.02cm]
+                        In modern notation, these rules become\\[0.02cm]
+                        $\sqrt{-1}\cdot\sqrt{-1}=-1$, \quad $\sqrt{-1}\cdot(-\sqrt{-1})=1$,\\[0.02cm]
+                        $(-\sqrt{-1})\cdot\sqrt{-1}=1$, \quad $(-\sqrt{-1})\cdot(-\sqrt{-1})=-1$.
+                \end{tcolorbox}
         \end{column}
         \end{columns}
-        \vfill
 \end{frame}
 
-\begin{frame}{Gauss: the geometric interpretation}
+% ==================== INTERIM CONCLUSION: THE BREAKTHROUGH ====================
+\begin{frame}{From ``impossible'' to possible: the breakthrough}
+        \footnotesize
+
+        \begin{columns}[T]
+        % ============== BEFORE ==============
+        \begin{column}{0.48\textwidth}
+                \begin{tcolorbox}[
+                        enhanced, colback=red!5, colframe=red!55!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{Before \textit{(Pacioli's Summa, 1494)}},
+                        fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        \begin{itemize}
+                                \setlength{\itemsep}{2pt}
+                                \item Pacioli declares the general cubic
+                                        \emph{as hard as squaring the circle}
+                                        --- effectively \textbf{unsolvable}.
+                                \item Every quantity had to picture a real
+                                        \emph{length, area or volume};
+                                        a ``negative area'' was nonsense.
+                                \item $\sqrt{\text{negative}}$ rejected as
+                                        \textit{R.m.} / \textit{numeri ficti};
+                                        whole classes of equations declared
+                                        \textbf{impossible}.
+                        \end{itemize}
+                \end{tcolorbox}
+        \end{column}
+
+        % ============== AFTER ==============
+        \begin{column}{0.48\textwidth}
+                \begin{tcolorbox}[
+                        enhanced, colback=green!6, colframe=green!45!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{After \textit{(Bombelli's treatise, 1572)}},
+                        fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        \begin{itemize}
+                                \setlength{\itemsep}{2pt}
+                                \item The general cubic is \textbf{solved}
+                                        (Cardano's rule, \textit{Ars Magna},
+                                        1545).
+                                \item Quantities are admitted by their
+                                        \emph{rules of computation}, not by
+                                        a geometric picture.
+                                \item $\sqrt{-1}$ becomes a legitimate
+                                        \emph{intermediate object}; the
+                                        \textit{casus irreducibilis} yields
+                                        a real root ($x^{3}{=}15x{+}4 \Rightarrow x=4$).
+                        \end{itemize}
+                \end{tcolorbox}
+        \end{column}
+        \end{columns}
+
+        \vspace{0.15cm}
+        \begin{tcolorbox}[
+                enhanced, colback=orange!6, colframe=orange!70!black,
+                boxrule=0.5pt, sharp corners=all, arc=3pt,
+                left=3mm, right=3mm, top=1mm, bottom=1mm,
+                width=\textwidth, drop shadow
+        ]
+                \centering\footnotesize
+                \textbf{The breakthrough.} What Pacioli's \textit{Summa}
+                declared impossible became possible in less than 80 years:
+                symbolic calculation was freed from the geometric demand that
+                every symbol picture something real. Mathematics gained
+                permission to operate on objects defined purely by
+                \emph{formal rules} --- the foundation on which much of
+                modern mathematics would be built.
+        \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Future development: Descartes and Euler}
+        \scriptsize
+
+        % ============== TOP ROW: DESCARTES ==============
+        \begin{columns}[T]
+        \begin{column}{0.32\textwidth}
+                \centering
+                \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{images/descartes_portrait.jpg}\\[0.05cm]
+                {\footnotesize\itshape René Descartes (1596--1650)}
+        \end{column}
+        \begin{column}{0.65\textwidth}
+                In \textit{La Géométrie} (1637) \textbf{Descartes} routinely
+                uses roots of negative quantities while solving equations,
+                and his authority makes them \emph{widespread} in European
+                algebra.
+
+                \vspace{0.05cm}
+                Recognising their computational usefulness but refusing them
+                a place on the geometric plane, he coins the lasting label:
+                \begin{tcolorbox}[
+                        enhanced, colback=red!5, colframe=red!55!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=2mm, right=2mm, top=0.5mm, bottom=0.5mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \centering\itshape\small
+                        ``nombres imaginaires'' --- \textbf{imaginary numbers}.
+                \end{tcolorbox}
+                Meant pejoratively, the name stuck for centuries and shaped
+                how the objects were perceived.
+        \end{column}
+        \end{columns}
+
+        \vspace{0.45cm}
+
+        % ============== BOTTOM ROW: EULER ==============
+        \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+                A century later \textbf{Euler} turns the ``imaginary'' from
+                a curiosity into a foundation of analysis.
+
+                \vspace{0.05cm}
+                In \textit{Introductio in analysin infinitorum} (1748) ---
+                still writing $\sqrt{-1}$ in full --- he derives, via series
+                expansion, $e^{v\sqrt{-1}} = \cos v + \sqrt{-1}\,\sin v$,
+                one of the most influential mathematical texts of the 18th
+                century. Only later, in a 1777 memoir, does he introduce
+                the single letter
+                \tikz[baseline=(X.base)]{
+                        \node[draw=blue!50!black, fill=blue!8, rounded corners=2pt,
+                              inner xsep=3pt, inner ysep=1pt, line width=0.4pt]
+                              (X) {$\boldsymbol{i = \sqrt{-1}}$};
+                }.
+                After Euler's work $\sqrt{-1}$ moves from a ``crutch''
+                to a central object of analysis.
+        \end{column}
+        \begin{column}{0.42\textwidth}
+                \centering
+                \makebox[\linewidth][c]{%
+                        \includegraphics[width=0.48\linewidth,height=0.36\textheight,keepaspectratio]{images/euler_portrait.jpg}%
+                        \hspace{1mm}%
+                        \includegraphics[width=0.48\linewidth,height=0.36\textheight,keepaspectratio]{images/euler_introductio.jpg}%
+                }\\[0.05cm]
+                {\footnotesize\itshape Leonhard Euler (1707--1783) \;|\; a page from
+                \textit{Introductio} (1748)}
+        \end{column}
+        \end{columns}
+\end{frame}
+
+\begin{frame}{Future development: Gauss}
+        \scriptsize
         \begin{columns}[T]
         \begin{column}{0.62\textwidth}
-                \small
-                \begin{block}{}
-                        \footnotesize
-                        Before Gauss these numbers were called
-                        \textit{imaginaires} (imaginary) --
-                        Descartes' term (1637).
-                        It was \textbf{Gauss} who, in 1831, introduced
-                        the name \textbf{``complex numbers''}
-                        and the notation $i$ for $\sqrt{-1}$.
-                \end{block}
+                The term \textbf{``complex numbers''} is usually associated
+                with \textbf{Carl Friedrich Gauss}. In his 1831 paper
+                \textit{Theoria residuorum biquadraticorum}, he uses the
+                Latin \textit{numeri integri complexi} --- ``complex
+                integers'' --- for numbers of the form
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!50!black,
+                        boxrule=0.4pt, sharp corners=all, arc=3pt,
+                        left=2mm, right=2mm, top=0.5mm, bottom=0.5mm,
+                        width=\textwidth, drop shadow
+                ]
+                        \centering
+                        $z = a + b\,i,\quad$ where $a,\,b$ are integers.
+                \end{tcolorbox}
+
+                Crucially, Gauss insists that real numbers are \emph{not
+                opposed} to complex numbers but enter as a \emph{special case}
+                \tikz[baseline=(X.base)]{
+                        \node[draw=green!50!black, fill=green!8,
+                              rounded corners=2pt, inner xsep=3pt,
+                              inner ysep=1pt, line width=0.4pt]
+                              (X) {$\boldsymbol{a = a + 0\!\cdot\!i}$};
+                }.
+                Centuries of treating ``real'' and ``imaginary'' as separate
+                kinds of quantity collapse into one number system, with the
+                reals sitting inside it as a special case.
+
                 \vspace{0.05cm}
-                In the early 19th century, Carl Friedrich Gauss
-                completed the ``legitimization'' of complex numbers
+                Other decisive contributions:
                 \begin{itemize}
-                        \setlength{\itemsep}{0.03cm}
-                        \item 1799 -- proves the
-                                \textbf{Fundamental Theorem of Algebra}.
-                                Every polynomial of degree $n$ has
-                                exactly $n$ roots in $\mathbb{C}$
-                        \item $z = a + bi$ -- a point in the plane
-                                with coordinates $(a, b)$
-                        \item Multiplication by $i$ -- a rotation by $90°$
+                        \setlength{\itemsep}{0pt}
+                        \item \textbf{Geometric interpretation:}
+                                $z=a+bi$ is the point $(a,b)$;
+                                multiplication by $i$ is a $90^\circ$
+                                rotation --- now called the
+                                \textbf{Gaussian plane} (also published
+                                earlier by Wessel, 1797, and Argand, 1806).
+                        \item 1799 --- proves the \textbf{Fundamental Theorem
+                                of Algebra}: every degree-$n$ polynomial has
+                                exactly $n$ complex roots.
                 \end{itemize}
-                \vspace{0.05cm}
-                \textbf{The complex plane} --
-                the real and imaginary axes form
-                the \textbf{Gauss plane}
         \end{column}
         \begin{column}{0.35\textwidth}
-                \begin{figure}
-                        \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{images/gauss_portrait.jpg}
-                        \caption{C.\,F. Gauss\\(1777--1855)}
-                \end{figure}
+                \centering
+                \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{images/gauss_portrait.jpg}\\[0.1cm]
+                {\footnotesize\itshape C.\,F. Gauss (1777--1855)}
         \end{column}
         \end{columns}
 \end{frame}
 
 % ==================== SECTION 4 ====================
-\section{Why the breakthrough took three centuries}
-
-\begin{frame}{Why did the barrier last so long?}
-        \begin{itemize}
-                \item \textbf{The geometric tradition of areas}\\
-                        Since al-Khwarizmi:
-                        a number = a length, a product = an area, a cube = a volume.
-                        $\sqrt{-1}$ has neither area nor length
-                        $\Rightarrow$ it is ``not a number''
-
-                \item \textbf{Concrete attempts and failures}\\
-                        Cardano (1545): tried arithmetic with R.m.,
-                        but considered the result ``sophistic''.\\
-                        Tartaglia: refused to work with these quantities.\\
-                        200 years after Bombelli, Leibniz (1702) was still
-                        calling $\sqrt{-1}$ ``an amphibian between being
-                        and non-being''
-
-                \item \textbf{No formal language}\\
-                        The notions of ``field'', ``closure'', ``isomorphism''
-                        would appear only in the 19th century -- without them
-                        it was impossible to explain \textit{why} the rules
-                        work
-
-                \item \textbf{Terminology entrenched the prejudice}\\
-                        ``numeri ficti'' (Cardano),
-                        ``imaginaires'' (Descartes, 1637),
-                        ``impossibiles'' (everywhere)
-        \end{itemize}
-\end{frame}
-
-
-\begin{frame}{Impact on the further development of mathematics}
-        The acceptance of complex numbers opened the way to:
-        \begin{itemize}
-                \item \textbf{Abstract algebra}\\
-                        Hamilton's quaternions (1843), Lie algebras,
-                        groups, rings, fields
-
-                \item \textbf{Complex analysis}\\
-                        The theory of functions of a complex variable
-                        (Cauchy, Riemann, Weierstrass)
-
-                \item \textbf{Quantum mechanics}\\
-                        The Schrödinger equation contains $i$
-                        as a fundamental element
-
-                \item \textbf{Electrical engineering}\\
-                        Analysis of alternating current (impedance $Z = R + iX$)
-        \end{itemize}
-
-        \begin{block}{General principle}
-                Each extension of the notion of number
-                ($\mathbb{N} \to \mathbb{Z} \to \mathbb{Q}
-                \to \mathbb{R} \to \mathbb{C}$) required
-                overcoming a ``metamathematical barrier'' --
-                abandoning the familiar interpretation
-        \end{block}
-\end{frame}
-
 % ==================== SECTION 5 ====================
-\section{Conclusions}
+\section{Impact and conclusion}
+
+\begin{frame}{Impact on later mathematics and beyond}
+        \vspace{0.25cm}
+        {\footnotesize
+        Once $\mathbb{C}$ was accepted as a legitimate number system,
+        whole disciplines became possible:\par}
+        \scriptsize
+
+        \vspace{0.15cm}
+        \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+                \begin{tcolorbox}[
+                        enhanced, colback=blue!5, colframe=blue!50!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{Complex analysis}, fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        Theory of functions of a complex variable ---
+                        Cauchy, Riemann, Weierstrass. Contour integration,
+                        conformal maps, the residue theorem; tools that
+                        reshape real analysis itself.
+                \end{tcolorbox}
+
+                \vspace{0.1cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=green!6, colframe=green!45!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{Abstract algebra}, fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        Hamilton's quaternions (1843), then groups, rings
+                        and fields. The very idea of an algebraic structure
+                        defined by formal rules is the legacy of admitting
+                        $\sqrt{-1}$.
+                \end{tcolorbox}
+        \end{column}
+
+        \begin{column}{0.49\textwidth}
+                \begin{tcolorbox}[
+                        enhanced, colback=red!5, colframe=red!55!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{Quantum mechanics}, fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        The Schrödinger equation
+                        $i\hbar\,\partial_t\psi = \hat H\psi$ has $i$ in its
+                        very statement: the state space of physics is
+                        \emph{intrinsically} complex.
+                \end{tcolorbox}
+
+                \vspace{0.1cm}
+                \begin{tcolorbox}[
+                        enhanced, colback=orange!6, colframe=orange!70!black,
+                        boxrule=0.5pt, sharp corners=all, arc=3pt,
+                        left=2.5mm, right=2.5mm, top=1mm, bottom=1mm,
+                        width=\textwidth, drop shadow,
+                        title=\textbf{Engineering \& signal processing}, fonttitle=\bfseries\small
+                ]
+                        \scriptsize
+                        Alternating current via impedance $Z = R + iX$;
+                        the Fourier transform $\hat f(\xi)=\int f(x)e^{-i\xi x}dx$
+                        --- the language of every modern signal.
+                \end{tcolorbox}
+        \end{column}
+        \end{columns}
+
+        \vspace{0.1cm}
+        \begin{tcolorbox}[
+                enhanced, colback=gray!8, colframe=black!60,
+                boxrule=0.5pt, sharp corners=all, arc=3pt,
+                left=3mm, right=3mm, top=0.5mm, bottom=0.5mm,
+                width=\textwidth, drop shadow
+        ]
+                \centering\scriptsize
+                \textbf{General principle.} Each extension
+                $\mathbb{N}\to\mathbb{Z}\to\mathbb{Q}\to\mathbb{R}\to\mathbb{C}$
+                required dropping a familiar interpretation in exchange for
+                broader computational power.
+        \end{tcolorbox}
+\end{frame}
+
 
 \begin{frame}{Conclusion}
         \begin{itemize}
-                \item Complex numbers travelled the path from
-                        ``impossible'' to fundamental:
-                        this took about 300 years (16th--19th c.)
+                \setlength{\itemsep}{0.25cm}
+                \item \textbf{A 300-year journey:} from Pacioli's
+                        \textit{Summa} (1494, ``cubics are impossible'') to
+                        Gauss's \textit{numeri integri complexi} (1831) ---
+                        roughly three centuries to turn $\sqrt{-1}$ from a
+                        pejorative \emph{imaginaire} into a fully legitimate
+                        object.
 
-                \item The barrier was not computational difficulty
-                        but \textbf{conceptual}: mathematicians could not
-                        accept an object lacking a visual meaning
+                \item \textbf{The barrier was conceptual,} not computational:
+                        a refusal to admit a quantity without a geometric
+                        picture. Cardano, Tartaglia and even Leibniz (1702:
+                        ``an amphibian between being and non-being'')
+                        hesitated.
 
-                \item The breakthrough became possible thanks to
-                        a \textbf{shift in thinking}:
-                        from equations as areas and volumes
-                        to formal algebraic rules
-        \end{itemize}
+                \item \textbf{The shift that unlocked it:} Bombelli (1572)
+                        treats $\sqrt{-1}$ by formal rules; Euler (1748,
+                        1777) makes it the letter $i$ at the heart of
+                        analysis; Gauss (1831) gives it a geometric home and
+                        unifies $\mathbb{R}\subset\mathbb{C}$.
 
-        \vspace{0.3cm}
-        \begin{shadowbox}
-                The 16\textsuperscript{th}-century computation
-                for $x^3 = 15x + 4$ became the key moment:
-                the passage through $\sqrt{-1}$ proved
-                \textbf{unavoidable} for obtaining the real
-                answer $x=4$.
-        \end{shadowbox}
-\end{frame}
-
-\begin{frame}{Sources}
-        \footnotesize
-        \begin{itemize}
-                \item V.\,J. Katz, \textit{A History of Mathematics:
-                        An Introduction}, 3rd ed.\ (Pearson, 2009),
-                        chs.\ 9 and 12
-                \item J. Stillwell, \textit{Mathematics and Its History},
-                        3rd ed.\ (Springer, 2010),
-                        chs.\ 5--6
-                \item D.\,J. Struik, \textit{A Concise History
-                        of Mathematics}, 4th ed.\ (Dover, 1987)
+                \item \textbf{The decisive moment:} $x^{3}=15x+4$ in
+                        Bombelli's hands --- the passage through $\sqrt{-1}$
+                        proved \textbf{unavoidable} to reach the real answer
+                        $x=4$, the proof that ``impossible'' numbers do real
+                        work.
         \end{itemize}
 \end{frame}
 
